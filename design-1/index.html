@@ -257,7 +257,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 
 /* footer */
 .footer{padding:clamp(3rem,6vw,4.5rem) 0 1.8rem;position:relative;overflow:hidden}
-.f-top{display:grid;grid-template-columns:1.3fr 1fr 1.3fr;gap:2.5rem;padding-bottom:clamp(2rem,4vw,3rem)}
+.f-top{display:grid;grid-template-columns:1fr 1.3fr;gap:2.5rem;padding-bottom:clamp(2rem,4vw,3rem)}
 .f-top p,.f-top li a{color:var(--m);font-size:.92rem}
 .f-top h4{font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;color:var(--d);margin-bottom:.9rem;font-weight:600}
 .f-top ul{list-style:none;display:grid;gap:.5rem}
@@ -291,7 +291,6 @@ button,input,select,textarea{font:inherit;color:inherit}
   .hero-foot p{text-align:center}
   .hero-foot .acts{justify-content:center}
   .scroll{display:none}
-  .f-top{grid-template-columns:1fr 1fr}.f-top>div:first-child{grid-column:1/-1}
 }
 @media (max-width:700px){.svcs{grid-template-columns:1fr}.svc.hl{grid-column:auto}}
 @media (max-width:800px){
@@ -314,7 +313,8 @@ button,input,select,textarea{font:inherit;color:inherit}
   .node span{font-size:.66rem}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.rv{opacity:1;transform:none}}
-.flogo img{height:auto;width:min(240px,70%)}
+.flogo{justify-content:center;width:fit-content;margin:0 auto 1.6rem}
+.flogo img{height:auto;width:min(260px,70vw)}
 .h2{background:linear-gradient(180deg,#ffffff 0%,#eef0f4 38%,#9aa1ac 60%,#f4f6f9 82%,#c7ccd4 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
 .h2 em{-webkit-text-fill-color:transparent}
 @media (max-width:800px){.nav .brand img{height:46px}}
@@ -558,13 +558,13 @@ button,input,select,textarea{font:inherit;color:inherit}
 <footer class="footer">
   <div class="wrap">
     <div class="f-top">
-      <div><a href="#top" class="brand flogo" style="margin-bottom:1.2rem"><img src="images/logo.png" alt="HILLHEXO Ltd — Import & Export" width="240" height="90" loading="lazy"></a><p style="max-width:34ch">Global trade enabler connecting high-potential products with high-demand markets.</p></div>
       <div><h4>Contact</h4><ul><li><a href="tel:+447553599805">+44 7553 599805</a></li><li><a href="mailto:hillhexo.global@gmail.com">hillhexo.global@gmail.com</a></li></ul></div>
       <div><h4>Subscribe</h4><p>Subscribe to receive our latest updates and insights.</p>
         <form class="sub" id="sub" novalidate><label class="sr" for="s-email" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Email address</label><input id="s-email" name="email" type="email" autocomplete="email" placeholder="Enter your email address" required><button type="submit" aria-label="Subscribe"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg></button></form>
         <span class="msg" id="smsg" role="status" style="display:block;margin-top:.5rem"></span>
       </div>
     </div>
+    <a href="#top" class="brand flogo" aria-label="HILLHEXO — back to top"><img src="images/logo.png" alt="HILLHEXO Ltd — Import & Export" width="240" height="90" loading="lazy"></a>
     <div class="f-bot"><span>© <span id="yr">2026</span> HILLHEXO LTD. All rights reserved.</span><a href="#top">Back to top ↑</a></div>
   </div>
 </footer>
