@@ -299,8 +299,9 @@ button,input,select,textarea{font:inherit;color:inherit}
   .node span{font-size:.66rem}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.rv{opacity:1;transform:none}}
-.flogo{justify-content:center;width:fit-content;margin:0 auto 1.6rem}
-.flogo img{height:auto;width:min(260px,70vw)}
+/* big chrome wordmark above the copyright line */
+.word{font-size:clamp(3.4rem,15vw,13.5rem);font-weight:200;letter-spacing:.06em;line-height:.9;text-align:center;white-space:nowrap;margin:clamp(.5rem,2vw,1.5rem) 0 clamp(1.2rem,3vw,2.2rem);background:linear-gradient(180deg,#e4e7ec 0%,#7a808b 48%,rgba(0,0,0,0) 92%);-webkit-background-clip:text;background-clip:text;color:transparent;user-select:none;pointer-events:none}
+.word .o{background:linear-gradient(180deg,#a3b4f8,#3a5bd2 55%,rgba(0,0,0,0) 95%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
 .h2{background:linear-gradient(180deg,#ffffff 0%,#eef0f4 38%,#9aa1ac 60%,#f4f6f9 82%,#c7ccd4 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
 .h2 em{-webkit-text-fill-color:transparent}
 @media (max-width:800px){.nav .brand img{height:46px}}
