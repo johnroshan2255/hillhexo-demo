@@ -393,3 +393,4 @@ button,input,select,textarea{font:inherit;color:inherit}
 .menu a{white-space:nowrap}
 @media (min-width:801px) and (max-width:1000px){.nav .btn{display:none}}
 @media (max-width:600px){.svc-p .th img:nth-child(n+4){display:none}.pv b{white-space:nowrap}}
+.btn:disabled,.sub button:disabled{opacity:.6;cursor:progress}

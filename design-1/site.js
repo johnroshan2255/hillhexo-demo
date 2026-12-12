@@ -1,4 +1,4 @@
-/* Shared by every Design 1 page: year, mobile menu, scroll reveals, footer subscribe */
+/* Shared by every page: year, mobile menu, scroll reveals, form sending, footer subscribe */
 (()=>{
   const $=s=>document.querySelector(s);
   $('#yr').textContent=new Date().getFullYear();
@@ -11,11 +11,46 @@
   const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px',threshold:.06});
   document.querySelectorAll('.rv').forEach(el=>io.observe(el));
 
-  const sub=$('#sub'),smsg=$('#smsg');
-  sub.addEventListener('submit',e=>{
-    e.preventDefault();const em=sub.email.value.trim();
-    if(!em||!sub.email.checkValidity()){smsg.style.color='#fca5a5';smsg.textContent='Please enter a valid email address.';return}
-    location.href=`mailto:hillhexo.global@gmail.com?subject=${encodeURIComponent('Newsletter subscription')}&body=${encodeURIComponent('Please subscribe '+em+' to HILLHEXO updates and insights.')}`;
-    smsg.style.color='';smsg.textContent='Thanks — opening your email app to confirm…';
+  /* ---- Forms → FormSubmit (delivers to the inbox below; no backend needed) ---- */
+  const TO='hillhexo.global@gmail.com';
+  const ENDPOINT='https://formsubmit.co/ajax/'+TO;
+  // opts: msg (status element), check(d) → error text or '', subject(d), fields(d) → object for the email, ok(d) → thank-you text
+  window.hxForm=(form,opts)=>{
+    const msg=opts.msg,btn=form.querySelector('[type=submit]');
+    const say=(t,bad)=>{msg.style.color=bad?'#fca5a5':'';msg.textContent=t};
+    form.addEventListener('submit',async e=>{
+      e.preventDefault();
+      const d=Object.fromEntries(new FormData(form));
+      for(const k in d)if(typeof d[k]==='string')d[k]=d[k].trim();
+      const err=opts.check(d);if(err){say(err,true);return}
+      if(d._honey){form.reset();say(opts.ok(d));return}           // bot filled the hidden trap: pretend success, send nothing
+      btn.disabled=true;form.setAttribute('aria-busy','true');say('Sending…');
+      // FormSubmit is usually quick but can take ~1 min (e.g. the very first send). Reassure, then give up at 90 s.
+      const ac=new AbortController(),slow=setTimeout(()=>say('Still sending — this can take up to a minute…'),12000),tm=setTimeout(()=>ac.abort(),90000);
+      try{
+        const r=await fetch(ENDPOINT,{method:'POST',signal:ac.signal,headers:{'Content-Type':'application/json',Accept:'application/json'},
+          body:JSON.stringify({...opts.fields(d),_subject:opts.subject(d),_replyto:d.email,_template:'table',_captcha:'false',_url:location.href})});
+        const j=await r.json().catch(()=>({}));
+        const pending=/activat/i.test(j.message||'');                 // first use: FormSubmit holds it until the inbox owner activates
+        if(!r.ok||!(j.success===true||j.success==='true'||pending))throw new Error(j.message||'HTTP '+r.status);
+        if(pending)console.info('[HILLHEXO] FormSubmit:',j.message);
+        form.reset();say(opts.ok(d));
+      }catch(x){
+        console.warn('[HILLHEXO] form not sent:',x);
+        const body=Object.entries(opts.fields(d)).map(([k,v])=>k+': '+(v||'-')).join('\n');
+        msg.style.color='#fca5a5';msg.textContent='Sorry, that didn’t send. Please try again or ';
+        const a=document.createElement('a');a.href=`mailto:${TO}?subject=${encodeURIComponent(opts.subject(d))}&body=${encodeURIComponent(body)}`;
+        a.textContent='email us directly';a.style.textDecoration='underline';msg.append(a,'.');
+      }finally{clearTimeout(tm);clearTimeout(slow);btn.disabled=false;form.removeAttribute('aria-busy')}
+    });
+  };
+
+  const sub=$('#sub');
+  hxForm(sub,{
+    msg:$('#smsg'),
+    check:d=>!d.email||!sub.email.checkValidity()?'Please enter a valid email address.':'',
+    subject:()=>'Newsletter subscription',
+    fields:d=>({email:d.email,request:'Please add this address to HILLHEXO updates and insights.'}),
+    ok:()=>'Thanks — you’re subscribed to HILLHEXO updates.'
   });
 })();

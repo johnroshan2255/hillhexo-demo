@@ -237,7 +237,7 @@
             <a href="mailto:hillhexo.global@gmail.com"><span class="ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></span>hillhexo.global@gmail.com</a>
           </div>
         </div>
-        <form class="form" id="enquiry" novalidate>
+        <form class="form" id="enquiry" novalidate><input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
           <div><label for="f-name">Name</label><input id="f-name" name="name" type="text" autocomplete="name" placeholder="Your full name" required></div>
           <div><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" placeholder="you@company.com" required></div>
           <div><label for="f-phone">Phone number</label><input id="f-phone" name="phone" type="tel" autocomplete="tel" placeholder="+44 ..."></div>
@@ -260,7 +260,7 @@
       </div>
       <div><h4>Contact</h4><ul><li><a href="tel:+447553599805">+44 7553 599805</a></li><li><a href="mailto:hillhexo.global@gmail.com">hillhexo.global@gmail.com</a></li></ul></div>
       <div><h4>Subscribe</h4><p>Subscribe to receive our latest updates and insights.</p>
-        <form class="sub" id="sub" novalidate><label class="sr" for="s-email" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Email address</label><input id="s-email" name="email" type="email" autocomplete="email" placeholder="Enter your email address" required><button type="submit" aria-label="Subscribe"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg></button></form>
+        <form class="sub" id="sub" novalidate><input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0"><label class="sr" for="s-email" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Email address</label><input id="s-email" name="email" type="email" autocomplete="email" placeholder="Enter your email address" required><button type="submit" aria-label="Subscribe"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg></button></form>
         <span class="msg" id="smsg" role="status" style="display:block;margin-top:.5rem"></span>
       </div>
     </div>
@@ -269,21 +269,16 @@
   </div>
 </footer>
 
-<script>
-(()=>{
-  const $=s=>document.querySelector(s);
-  const form=$('#enquiry'),msg=$('#msg');
-  form.addEventListener('submit',e=>{
-    e.preventDefault();const d=Object.fromEntries(new FormData(form));
-    if(!d.name||!d.message||!d.email||!form.email.checkValidity()){msg.style.color='#fca5a5';msg.textContent='Please add your name, a valid email and your enquiry.';return}
-    const body=`Name: ${d.name}\nEmail: ${d.email}\nPhone: ${d.phone||'-'}\nPriority: ${d.priority||'-'}\n\n${d.message}`;
-    location.href=`mailto:hillhexo.global@gmail.com?subject=${encodeURIComponent('Website enquiry — '+d.name+(d.priority?' ['+d.priority+']':''))}&body=${encodeURIComponent(body)}`;
-    msg.style.color='';msg.textContent='Opening your email app…';
-  });
-
-})();
-</script>
 <script src="site.js"></script>
+<script>
+hxForm(document.querySelector('#enquiry'),{
+  msg:document.querySelector('#msg'),
+  check:d=>!d.name||!d.message||!d.email||!document.querySelector('#f-email').checkValidity()?'Please add your name, a valid email and your enquiry.':'',
+  subject:d=>'Website enquiry — '+d.name+(d.priority?' ['+d.priority+']':''),
+  fields:d=>({name:d.name,email:d.email,phone:d.phone||'-',priority:d.priority||'-',enquiry:d.message}),
+  ok:d=>'Thanks '+d.name.split(' ')[0]+' — your enquiry has been sent. We\u2019ll reply to '+d.email+' soon.'
+});
+</script>
 <script src="blob.js" defer></script>
 </body>
 </html>

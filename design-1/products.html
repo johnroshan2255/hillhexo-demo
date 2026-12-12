@@ -118,7 +118,7 @@
             <a href="mailto:hillhexo.global@gmail.com"><span class="ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></span>hillhexo.global@gmail.com</a>
           </div>
         </div>
-        <form class="form" id="qform" novalidate>
+        <form class="form" id="qform" novalidate><input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
           <div class="full"><label for="q-prod">Product</label><select id="q-prod" name="product" required><option value="" selected disabled>Select a product</option><option>Mauritius Pineapple</option><option>Rambutan</option><option>Mangosteen</option><option>Jackfruit</option><option>Passion Fruit</option><option>Pomegranate</option><option>Mango</option><option>Watermelon</option><option>Dragonfruit</option><option>Yellow Banana</option><option>Green Banana</option><option>Rasakadhali</option><option>Several products</option></select></div>
           <div><label for="q-qty">Quantity</label><input id="q-qty" name="quantity" type="text" placeholder="e.g. 500 kg / 1 pallet"></div>
           <div><label for="q-dest">Destination market</label><select id="q-dest" name="destination"><option value="" selected disabled>Select market</option><option>United Kingdom</option><option>European Union</option><option>India</option><option>Other</option></select></div>
@@ -142,7 +142,7 @@
       </div>
       <div><h4>Contact</h4><ul><li><a href="tel:+447553599805">+44 7553 599805</a></li><li><a href="mailto:hillhexo.global@gmail.com">hillhexo.global@gmail.com</a></li></ul></div>
       <div><h4>Subscribe</h4><p>Subscribe to receive our latest updates and insights.</p>
-        <form class="sub" id="sub" novalidate><label class="sr" for="s-email" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Email address</label><input id="s-email" name="email" type="email" autocomplete="email" placeholder="Enter your email address" required><button type="submit" aria-label="Subscribe"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg></button></form>
+        <form class="sub" id="sub" novalidate><input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0"><label class="sr" for="s-email" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Email address</label><input id="s-email" name="email" type="email" autocomplete="email" placeholder="Enter your email address" required><button type="submit" aria-label="Subscribe"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg></button></form>
         <span class="msg" id="smsg" role="status" style="display:block;margin-top:.5rem"></span>
       </div>
     </div>
@@ -154,7 +154,7 @@
 <script src="site.js"></script>
 <script>
 (()=>{
-  const form=document.querySelector('#qform'),msg=document.querySelector('#qmsg'),sel=form.product;
+  const form=document.querySelector('#qform'),sel=form.product;
   // "Request quote" on a card → pick that product in the form and jump to it
   document.querySelectorAll('.pc .q').forEach(a=>a.addEventListener('click',e=>{
     e.preventDefault();sel.value=a.dataset.p;
@@ -162,12 +162,12 @@
     document.querySelector('#quote').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
     setTimeout(()=>form.quantity.focus({preventScroll:true}),600);
   }));
-  form.addEventListener('submit',e=>{
-    e.preventDefault();const d=Object.fromEntries(new FormData(form));
-    if(!d.product||!d.name||!d.email||!form.email.checkValidity()){msg.style.color='#fca5a5';msg.textContent='Please choose a product and add your name and a valid email.';return}
-    const body=`Product: ${d.product}\nQuantity: ${d.quantity||'-'}\nDestination: ${d.destination||'-'}\nName: ${d.name}\nEmail: ${d.email}\n\n${d.message||''}`;
-    location.href=`mailto:hillhexo.global@gmail.com?subject=${encodeURIComponent('Product quote — '+d.product)}&body=${encodeURIComponent(body)}`;
-    msg.style.color='';msg.textContent='Opening your email app…';
+  hxForm(form,{
+    msg:document.querySelector('#qmsg'),
+    check:d=>!d.product||!d.name||!d.email||!form.email.checkValidity()?'Please choose a product and add your name and a valid email.':'',
+    subject:d=>'Product quote — '+d.product,
+    fields:d=>({product:d.product,quantity:d.quantity||'-',destination:d.destination||'-',name:d.name,email:d.email,notes:d.message||'-'}),
+    ok:d=>'Thanks '+d.name.split(' ')[0]+' — your quote request for '+d.product+' has been sent. We\u2019ll reply to '+d.email+' soon.'
   });
 })();
 </script>
