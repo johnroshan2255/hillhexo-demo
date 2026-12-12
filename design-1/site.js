@@ -13,7 +13,8 @@
 
   /* ---- Forms → FormSubmit (delivers to the inbox below; no backend needed) ---- */
   const TO='hillhexo.global@gmail.com';
-  const ENDPOINT='https://formsubmit.co/ajax/'+TO;
+  // FormSubmit alias for the inbox above (keeps the raw address out of the form code)
+  const ENDPOINT='https://formsubmit.co/ajax/9b1de3872cb48b736e2de8858508f564';
   // opts: msg (status element), check(d) → error text or '', subject(d), fields(d) → object for the email, ok(d) → thank-you text
   window.hxForm=(form,opts)=>{
     const msg=opts.msg,btn=form.querySelector('[type=submit]');
