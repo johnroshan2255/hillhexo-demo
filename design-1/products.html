@@ -167,7 +167,7 @@
     check:d=>!d.product||!d.name||!d.email||!form.email.checkValidity()?'Please choose a product and add your name and a valid email.':'',
     subject:d=>'Product quote — '+d.product,
     fields:d=>({product:d.product,quantity:d.quantity||'-',destination:d.destination||'-',name:d.name,email:d.email,notes:d.message||'-'}),
-    ok:d=>'Thanks '+d.name.split(' ')[0]+' — your quote request for '+d.product+' has been sent. We\u2019ll reply to '+d.email+' soon.'
+    done:d=>({title:'Quote request sent',text:'Thanks '+d.name.split(' ')[0]+' — we\u2019ve received your request for '+d.product+' and will reply to '+d.email+' with availability and pricing soon.',again:'Request another quote'})
   });
 })();
 </script>

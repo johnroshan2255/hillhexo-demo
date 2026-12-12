@@ -276,7 +276,7 @@ hxForm(document.querySelector('#enquiry'),{
   check:d=>!d.name||!d.message||!d.email||!document.querySelector('#f-email').checkValidity()?'Please add your name, a valid email and your enquiry.':'',
   subject:d=>'Website enquiry — '+d.name+(d.priority?' ['+d.priority+']':''),
   fields:d=>({name:d.name,email:d.email,phone:d.phone||'-',priority:d.priority||'-',enquiry:d.message}),
-  ok:d=>'Thanks '+d.name.split(' ')[0]+' — your enquiry has been sent. We\u2019ll reply to '+d.email+' soon.'
+  done:d=>({title:'Enquiry sent',text:'Thanks '+d.name.split(' ')[0]+' — we\u2019ve received your enquiry and will reply to '+d.email+' soon.',again:'Send another enquiry'})
 });
 </script>
 <script src="blob.js" defer></script>

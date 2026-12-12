@@ -19,12 +19,25 @@
   window.hxForm=(form,opts)=>{
     const msg=opts.msg,btn=form.querySelector('[type=submit]');
     const say=(t,bad)=>{msg.style.color=bad?'#fca5a5':'';msg.textContent=t};
+    // Big forms swap to a success panel (form comes back on reload or via Send another); small ones show a line.
+    const success=d=>{
+      if(!opts.done){say(opts.ok(d));return}
+      const c=opts.done(d);say('');
+      if(innerWidth>900)form.style.minHeight=form.offsetHeight+'px';   // keep the card steady beside the text; on phones let it shrink
+      form.classList.add('is-done');
+      const p=document.createElement('div');p.className='fdone';p.setAttribute('role','status');p.tabIndex=-1;
+      p.innerHTML='<span class="fd-ic" aria-hidden="true"><svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="24"/><path d="M15 27l7 7 15-16"/></svg></span><h3></h3><p></p><button type="button" class="btn btn-dark"></button>';
+      p.querySelector('h3').textContent=c.title;p.querySelector('p').textContent=c.text;
+      const again=p.querySelector('button');again.textContent=c.again||'Send another';
+      again.addEventListener('click',()=>{p.remove();form.classList.remove('is-done');form.style.minHeight='';const f=form.querySelector('input:not([type=hidden]):not([name=_honey]),select');f&&f.focus()});
+      form.append(p);p.focus({preventScroll:true});p.scrollIntoView({block:'nearest',behavior:'smooth'});
+    };
     form.addEventListener('submit',async e=>{
       e.preventDefault();
       const d=Object.fromEntries(new FormData(form));
       for(const k in d)if(typeof d[k]==='string')d[k]=d[k].trim();
       const err=opts.check(d);if(err){say(err,true);return}
-      if(d._honey){form.reset();say(opts.ok(d));return}           // bot filled the hidden trap: pretend success, send nothing
+      if(d._honey){form.reset();success(d);return}           // bot filled the hidden trap: pretend success, send nothing
       btn.disabled=true;form.setAttribute('aria-busy','true');say('Sending…');
       // FormSubmit is usually quick but can take ~1 min (e.g. the very first send). Reassure, then give up at 90 s.
       const ac=new AbortController(),slow=setTimeout(()=>say('Still sending — this can take up to a minute…'),12000),tm=setTimeout(()=>ac.abort(),90000);
@@ -35,7 +48,7 @@
         const pending=/activat/i.test(j.message||'');                 // first use: FormSubmit holds it until the inbox owner activates
         if(!r.ok||!(j.success===true||j.success==='true'||pending))throw new Error(j.message||'HTTP '+r.status);
         if(pending)console.info('[HILLHEXO] FormSubmit:',j.message);
-        form.reset();say(opts.ok(d));
+        form.reset();success(d);
       }catch(x){
         console.warn('[HILLHEXO] form not sent:',x);
         const body=Object.entries(opts.fields(d)).map(([k,v])=>k+': '+(v||'-')).join('\n');

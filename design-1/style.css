@@ -392,5 +392,24 @@ button,input,select,textarea{font:inherit;color:inherit}
 }
 .menu a{white-space:nowrap}
 @media (min-width:801px) and (max-width:1000px){.nav .btn{display:none}}
-@media (max-width:600px){.svc-p .th img:nth-child(n+4){display:none}.pv b{white-space:nowrap}}
+@media (max-width:600px){.svc-p .th img:nth-child(n+4){display:none}.svc-p b{white-space:nowrap}}
 .btn:disabled,.sub button:disabled{opacity:.6;cursor:progress}
+
+/* form success panel (replaces the form after sending; reload shows the form again) */
+.form.is-done>:not(.fdone){display:none!important}
+.form.is-done{display:flex;align-items:center;justify-content:center}
+.fdone{display:flex;flex-direction:column;align-items:center;text-align:center;gap:.75rem;padding:clamp(1.5rem,4vw,2.5rem) clamp(.5rem,2vw,1.5rem);max-width:420px;margin:auto;outline:none;animation:fdIn .7s var(--e) both}
+.fdone h3{font-size:clamp(1.5rem,2.6vw,1.9rem);font-weight:600;letter-spacing:-.03em;margin-top:.4rem}
+.fdone p{color:#c3c7d0;font-size:.98rem;line-height:1.6}
+.form .fdone .btn{margin-top:.8rem;width:auto;justify-content:center}
+.fd-ic{position:relative;width:76px;height:76px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(180deg,var(--b6),var(--b7));box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 14px 40px -10px rgba(93,127,240,.9)}
+.fd-ic::after{content:"";position:absolute;inset:-8px;border-radius:50%;border:1px solid rgba(93,127,240,.5);animation:fdRing 1.6s var(--e) .3s both}
+.fd-ic svg{width:46px;height:46px;fill:none;stroke:#fff;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}
+.fd-ic circle{stroke:rgba(255,255,255,.35);stroke-width:2;stroke-dasharray:151;stroke-dashoffset:151;animation:fdDraw .8s var(--e) .1s forwards}
+.fd-ic path{stroke-dasharray:36;stroke-dashoffset:36;animation:fdDraw .5s var(--e) .55s forwards}
+@keyframes fdDraw{to{stroke-dashoffset:0}}
+@keyframes fdIn{from{opacity:0;transform:translateY(14px) scale(.98)}}
+@keyframes fdRing{from{opacity:1;transform:scale(.8)}to{opacity:0;transform:scale(1.35)}}
+@media (prefers-reduced-motion:reduce){.fd-ic circle,.fd-ic path{stroke-dashoffset:0}}
+.fdone{min-width:0;width:100%}
+.fdone p,.fdone h3{overflow-wrap:anywhere}
