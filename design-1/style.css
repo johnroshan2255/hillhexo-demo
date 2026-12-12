@@ -413,3 +413,11 @@ button,input,select,textarea{font:inherit;color:inherit}
 @media (prefers-reduced-motion:reduce){.fd-ic circle,.fd-ic path{stroke-dashoffset:0}}
 .fdone{min-width:0;width:100%}
 .fdone p,.fdone h3{overflow-wrap:anywhere}
+/* compact success card for the footer subscribe box */
+.sdone{display:flex;align-items:center;gap:.85rem;margin-top:1rem;padding:.75rem 1rem .75rem .8rem;border-radius:20px;background:rgba(42,69,168,.16);border:1px solid rgba(93,127,240,.35);outline:none;animation:fdIn .6s var(--e) both}
+.sdone .fd-ic{flex:none;width:42px;height:42px}
+.sdone .fd-ic::after{inset:-5px}
+.sdone .fd-ic svg{width:26px;height:26px}
+.sdone>div{min-width:0}
+.sdone b{display:block;font-weight:600;font-size:.96rem;color:#fff}
+.sdone small{display:block;color:var(--m);font-size:.84rem;overflow-wrap:anywhere}

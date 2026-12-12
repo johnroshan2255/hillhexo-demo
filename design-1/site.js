@@ -21,6 +21,13 @@
     const say=(t,bad)=>{msg.style.color=bad?'#fca5a5':'';msg.textContent=t};
     // Big forms swap to a success panel (form comes back on reload or via Send another); small ones show a line.
     const success=d=>{
+      if(opts.compact){                                               // small forms (footer subscribe): swap the box for a compact card
+        const c=opts.compact(d);say('');form.style.display='none';
+        const p=document.createElement('div');p.className='sdone';p.setAttribute('role','status');p.tabIndex=-1;
+        p.innerHTML='<span class="fd-ic" aria-hidden="true"><svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="24"/><path d="M15 27l7 7 15-16"/></svg></span><div><b></b><small></small></div>';
+        p.querySelector('b').textContent=c.title;p.querySelector('small').textContent=c.text;
+        form.after(p);p.focus({preventScroll:true});return;
+      }
       if(!opts.done){say(opts.ok(d));return}
       const c=opts.done(d);say('');
       if(innerWidth>900)form.style.minHeight=form.offsetHeight+'px';   // keep the card steady beside the text; on phones let it shrink
@@ -65,6 +72,6 @@
     check:d=>!d.email||!sub.email.checkValidity()?'Please enter a valid email address.':'',
     subject:()=>'Newsletter subscription',
     fields:d=>({email:d.email,request:'Please add this address to HILLHEXO updates and insights.'}),
-    ok:()=>'Thanks — you’re subscribed to HILLHEXO updates.'
+    compact:d=>({title:'You’re subscribed',text:'We’ll send HILLHEXO updates to '+d.email+'.'})
   });
 })();
