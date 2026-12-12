@@ -393,7 +393,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 .menu a{white-space:nowrap}
 @media (min-width:801px) and (max-width:1000px){.nav .btn{display:none}}
 @media (max-width:600px){.svc-p .th img:nth-child(n+4){display:none}.svc-p b{white-space:nowrap}}
-.btn:disabled,.sub button:disabled{opacity:.6;cursor:progress}
+.btn:disabled,.sub button:disabled{cursor:progress}
 
 /* form success panel (replaces the form after sending; reload shows the form again) */
 .form.is-done>:not(.fdone){display:none!important}
@@ -421,3 +421,17 @@ button,input,select,textarea{font:inherit;color:inherit}
 .sdone>div{min-width:0}
 .sdone b{display:block;font-weight:600;font-size:.96rem;color:#fff}
 .sdone small{display:block;color:var(--m);font-size:.84rem;overflow-wrap:anywhere}
+
+/* sending state: shown on the button (spinner + label), fields locked */
+.spin{flex:none;width:18px;height:18px;border-radius:50%;border:2px solid rgba(255,255,255,.3);border-top-color:#fff;animation:spin .75s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.form .btn.is-loading{justify-content:center;gap:.7rem;filter:saturate(.85) brightness(.95);transform:none!important}
+.sub button.is-loading{transform:none!important}
+.sub button.is-loading .spin{width:16px;height:16px}
+.is-sending input,.is-sending select,.is-sending textarea{opacity:.6;pointer-events:none;transition:opacity .25s}
+@media (prefers-reduced-motion:reduce){.spin{animation-duration:1.6s!important;animation-name:spin!important}}
+
+/* Chrome autofill: keep fields dark instead of the default pale blue/white */
+.form input:-webkit-autofill,.form input:-webkit-autofill:hover,.form input:-webkit-autofill:focus,
+.form textarea:-webkit-autofill,.form select:-webkit-autofill{-webkit-text-fill-color:#fff;caret-color:#fff;-webkit-box-shadow:0 0 0 1000px #070b16 inset;box-shadow:0 0 0 1000px #070b16 inset;transition:background-color 9999s ease-out 0s}
+.sub input:-webkit-autofill,.sub input:-webkit-autofill:hover,.sub input:-webkit-autofill:focus{-webkit-text-fill-color:#fff;caret-color:#fff;-webkit-box-shadow:0 0 0 1000px #0c0e15 inset;box-shadow:0 0 0 1000px #0c0e15 inset;border-radius:999px;transition:background-color 9999s ease-out 0s}

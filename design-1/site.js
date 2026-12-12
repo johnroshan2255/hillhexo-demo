@@ -39,15 +39,26 @@
       again.addEventListener('click',()=>{p.remove();form.classList.remove('is-done');form.style.minHeight='';const f=form.querySelector('input:not([type=hidden]):not([name=_honey]),select');f&&f.focus()});
       form.append(p);p.focus({preventScroll:true});p.scrollIntoView({block:'nearest',behavior:'smooth'});
     };
+    // Sending state lives on the button: disabled + spinner + label. Enabled again only if sending fails.
+    const btnHTML=btn.innerHTML,btnLabel=btn.getAttribute('aria-label'),iconOnly=!btn.textContent.trim();
+    const busy=(on,label)=>{
+      form.classList.toggle('is-sending',on);btn.classList.toggle('is-loading',on);btn.disabled=on;
+      on?form.setAttribute('aria-busy','true'):form.removeAttribute('aria-busy');
+      if(!on){btn.innerHTML=btnHTML;btnLabel?btn.setAttribute('aria-label',btnLabel):btn.removeAttribute('aria-label');return}
+      btn.innerHTML=iconOnly?'<span class="spin" aria-hidden="true"></span>':'<span class="spin" aria-hidden="true"></span><span>'+label+'</span>';
+      btn.setAttribute('aria-label',label);
+    };
     form.addEventListener('submit',async e=>{
       e.preventDefault();
+      if(form.classList.contains('is-sending'))return;                // already sending: ignore extra clicks / Enter
       const d=Object.fromEntries(new FormData(form));
       for(const k in d)if(typeof d[k]==='string')d[k]=d[k].trim();
       const err=opts.check(d);if(err){say(err,true);return}
+      say('');
       if(d._honey){form.reset();success(d);return}           // bot filled the hidden trap: pretend success, send nothing
-      btn.disabled=true;form.setAttribute('aria-busy','true');say('Sending…');
+      busy(true,'Sending…');
       // FormSubmit is usually quick but can take ~1 min (e.g. the very first send). Reassure, then give up at 90 s.
-      const ac=new AbortController(),slow=setTimeout(()=>say('Still sending — this can take up to a minute…'),12000),tm=setTimeout(()=>ac.abort(),90000);
+      const ac=new AbortController(),slow=setTimeout(()=>busy(true,'Still sending…'),12000),tm=setTimeout(()=>ac.abort(),90000);
       try{
         const r=await fetch(ENDPOINT,{method:'POST',signal:ac.signal,headers:{'Content-Type':'application/json',Accept:'application/json'},
           body:JSON.stringify({...opts.fields(d),_subject:opts.subject(d),_replyto:d.email,_template:'table',_captcha:'false',_url:location.href})});
@@ -55,14 +66,15 @@
         const pending=/activat/i.test(j.message||'');                 // first use: FormSubmit holds it until the inbox owner activates
         if(!r.ok||!(j.success===true||j.success==='true'||pending))throw new Error(j.message||'HTTP '+r.status);
         if(pending)console.info('[HILLHEXO] FormSubmit:',j.message);
-        form.reset();success(d);
+        clearTimeout(slow);form.reset();busy(false);success(d);
       }catch(x){
+        clearTimeout(slow);busy(false);                               // failed: give the button back so they can retry
         console.warn('[HILLHEXO] form not sent:',x);
         const body=Object.entries(opts.fields(d)).map(([k,v])=>k+': '+(v||'-')).join('\n');
         msg.style.color='#fca5a5';msg.textContent='Sorry, that didn’t send. Please try again or ';
         const a=document.createElement('a');a.href=`mailto:${TO}?subject=${encodeURIComponent(opts.subject(d))}&body=${encodeURIComponent(body)}`;
         a.textContent='email us directly';a.style.textDecoration='underline';msg.append(a,'.');
-      }finally{clearTimeout(tm);clearTimeout(slow);btn.disabled=false;form.removeAttribute('aria-busy')}
+      }finally{clearTimeout(tm);clearTimeout(slow)}
     });
   };
 

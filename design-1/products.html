@@ -157,7 +157,9 @@
   const form=document.querySelector('#qform'),sel=form.product;
   // "Request quote" on a card → pick that product in the form and jump to it
   document.querySelectorAll('.pc .q').forEach(a=>a.addEventListener('click',e=>{
-    e.preventDefault();sel.value=a.dataset.p;
+    e.preventDefault();
+    const again=form.querySelector('.fdone button');if(again)again.click();   // success panel showing → bring the form back first
+    sel.value=a.dataset.p;
     document.querySelectorAll('.pc.pick').forEach(c=>c.classList.remove('pick'));a.closest('.pc').classList.add('pick');
     document.querySelector('#quote').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
     setTimeout(()=>form.quantity.focus({preventScroll:true}),600);
